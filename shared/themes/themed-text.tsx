@@ -12,7 +12,9 @@ export type ThemedTextProps = TextProps & {
     | "defaultSemiBold"
     | "subtitle"
     | "link"
-    | "cardInfo";
+    | "cardInfo"
+    | "balance"
+    | "inoutflow";
 };
 
 export function ThemedText({
@@ -38,6 +40,8 @@ export function ThemedText({
         type === "subtitle" ? styles.subtitle : undefined,
         type === "link" ? styles.link : undefined,
         type === "cardInfo" ? styles.cardInfo : undefined,
+        type === "balance" ? styles.balance : undefined,
+        type === "inoutflow" ? styles.inoutflow : undefined,
         style,
       ]}
       {...rest}
@@ -78,5 +82,15 @@ const styles = StyleSheet.create({
     lineHeight: 30,
     fontSize: 16,
     color: "#1A73E8",
+  },
+  balance: {
+    fontSize: 60,
+    fontWeight: 900,
+    position: "absolute",
+    marginBottom: 20,
+  },
+  inoutflow: {
+    fontSize: 20,
+    fontWeight: 500,
   },
 });

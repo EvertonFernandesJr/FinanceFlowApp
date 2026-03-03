@@ -1,10 +1,10 @@
-import { ThemedText } from "@/shared/themes/themed-text";
-import { ThemedView } from "@/shared/themes/themed-view";
-import { useAuth } from "@/ui/auth/vm/useAuth";
-import Button from "@/ui/shared/components/Button";
-import { View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { MainView } from "@/ui/auth/view/main-view";
 
+export default function mainScreen() {
+  return <MainView />;
+}
+
+/*
 export default function HomeScreen() {
   const { user, signOut } = useAuth();
 
@@ -27,3 +27,4 @@ export default function HomeScreen() {
     </SafeAreaView>
   );
 }
+*/
