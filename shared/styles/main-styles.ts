@@ -12,7 +12,6 @@ export const  mainStyles = StyleSheet.create({
     borderColor: '#6ee7b7',
     borderBottomWidth: 1,
     borderTopWidth: 1,
-    paddingBottom: 8,
     borderStyle: 'solid',
     alignItems: 'center',
     justifyContent: 'center',

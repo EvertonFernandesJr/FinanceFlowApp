@@ -21,6 +21,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
+    const { data: listener } = authRepository.onAuthStateChange(session => {
+      setSession(session);
+    });
     authRepository
       .getSession()
       .then(session => {
@@ -31,6 +34,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         console.log(">>> getSession ERRO:", err);
         setIsInitializing(false);
       });
+    return () => {
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   async function signIn(email: string, password: string) {
